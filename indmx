@@ -1,0 +1,201 @@
+import React, { useState } from 'react';
+import { 
+  MapPin, 
+  Phone, 
+  Clock, 
+  Instagram, 
+  Scissors, 
+  Sparkles, 
+  Droplet, 
+  Sun, 
+  ChevronRight,
+  ChevronDown,
+  ChevronUp
+} from 'lucide-react';
+
+export default function App() {
+  const [expandedIndex, setExpandedIndex] = useState(null);
+
+  const services = [
+    {
+      icon: <Scissors className="w-6 h-6" />,
+      title: 'Парикмахерский зал',
+      description: 'Женские, мужские и детские стрижки. Сложное окрашивание, блонд и холодное восстановление волос.',
+      price: 'от 1 500 ₽',
+      image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=500'
+    },
+    {
+      icon: <Droplet className="w-6 h-6" />,
+      title: 'Ногтевой сервис',
+      description: 'Маникюр, классический и медицинский педикюр. Более 500 оттенков в палитре гель-лаков.',
+      price: 'от 1 200 ₽',
+      image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=500'
+    },
+    {
+      icon: <Sparkles className="w-6 h-6" />,
+      title: 'Косметология & Лицо',
+      description: 'Микротоковая терапия, пилинги, чистки. Архитектура бровей и ламинирование ресниц.',
+      price: 'от 1 000 ₽',
+      image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=500'
+    },
+    {
+      icon: <Sun className="w-6 h-6" />,
+      title: 'Массаж & Тело',
+      description: 'LPG-массаж, ручной, антицеллюлитный и релакс. Солярий с коллагеновыми лампами.',
+      price: 'от 1 500 ₽',
+      image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=500'
+    }
+  ];
+
+  const locations = [
+    {
+      address: 'ул. Переведенская, 8к2',
+      phone: '+7 (931) 216-56-19',
+      vk: '#',
+      tg: '#'
+    },
+    {
+      address: 'ул. Образцовая, 2',
+      phone: '+7 (921) 306-40-40',
+      note: 'вход справа от кофейни Mr.Black coffee',
+      vk: '#',
+      tg: '#'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-pink-50 font-sans text-pink-950 flex justify-center sm:py-8 sm:bg-pink-100">
+      <div className="w-full max-w-md bg-pink-50 min-h-screen sm:min-h-0 sm:h-[850px] sm:rounded-[2.5rem] sm:shadow-2xl sm:border-8 sm:border-white relative overflow-hidden flex flex-col">
+        
+        {/* Header */}
+        <header className="sticky top-0 z-40 bg-pink-50/90 backdrop-blur-xl px-5 py-4 flex items-center justify-between border-b border-pink-100/50">
+          <span className="text-xl tracking-widest font-black uppercase text-pink-600">Марафет</span>
+          <div className="flex gap-3">
+            <a href="#" className="p-2 bg-pink-100 rounded-full text-pink-500 hover:bg-pink-200 transition">
+              <Instagram className="w-5 h-5" />
+            </a>
+          </div>
+        </header>
+
+        {/* Scrollable Content */}
+        <main className="flex-1 overflow-y-auto pb-32 no-scrollbar">
+          
+          {/* Mini Banner */}
+          <div className="p-4">
+            <div className="relative rounded-3xl overflow-hidden aspect-[2/1] shadow-sm bg-pink-200">
+              <img 
+                src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&q=80&w=800" 
+                alt="Салон" 
+                className="w-full h-full object-cover opacity-60 mix-blend-multiply"
+              />
+              <div className="absolute inset-0 p-5 flex flex-col justify-end bg-gradient-to-t from-pink-950/80 via-pink-900/20 to-transparent">
+                <span className="text-pink-200 text-xs font-bold uppercase tracking-wider mb-1">Студия красоты</span>
+                <h2 className="text-white text-2xl font-bold leading-tight">Твой идеальный<br/>образ</h2>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Info */}
+          <div className="px-4 mb-6">
+            <div className="bg-white rounded-2xl p-4 flex items-center justify-around shadow-sm border border-pink-100">
+              <div className="text-center">
+                <Clock className="w-5 h-5 text-pink-400 mx-auto mb-1" />
+                <span className="text-xs font-medium text-pink-900 block">10:00 - 21:00</span>
+              </div>
+              <div className="w-px h-8 bg-pink-100"></div>
+              <div className="text-center">
+                <MapPin className="w-5 h-5 text-pink-400 mx-auto mb-1" />
+                <span className="text-xs font-medium text-pink-900 block">2 студии</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Services List */}
+          <div className="px-4 mb-6">
+            <h3 className="text-lg font-bold mb-3 px-1 text-pink-900">Услуги</h3>
+            <div className="space-y-2">
+              {services.map((service, index) => {
+                const isExpanded = expandedIndex === index;
+                
+                return (
+                  <div 
+                    key={index} 
+                    className="bg-white rounded-2xl shadow-sm border border-pink-100 overflow-hidden"
+                  >
+                    <div 
+                      onClick={() => setExpandedIndex(isExpanded ? null : index)}
+                      className="flex items-center p-3 active:bg-pink-50 transition-colors cursor-pointer select-none"
+                    >
+                      <div className="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-500 shrink-0">
+                        {service.icon}
+                      </div>
+                      <div className="ml-4 flex-1">
+                        <h4 className="font-bold text-sm text-pink-950">{service.title}</h4>
+                        <span className="text-xs font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-lg inline-block mt-1">{service.price}</span>
+                      </div>
+                      <div className="text-right pl-2 shrink-0 flex items-center text-pink-400">
+                        {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                      </div>
+                    </div>
+                    
+                    {/* Железобетонный рендер контента без хитрых анимаций */}
+                    {isExpanded && (
+                      <div className="px-3 pb-4">
+                        <div className="pt-3 border-t border-pink-50">
+                          <img 
+                            src={service.image} 
+                            alt={service.title}
+                            className="w-full h-32 object-cover rounded-xl mb-3 shadow-sm bg-pink-100"
+                            loading="lazy"
+                          />
+                          <p className="text-sm text-pink-800/80 leading-relaxed">{service.description}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Locations */}
+          <div className="px-4 mb-6">
+            <h3 className="text-lg font-bold mb-3 px-1 text-pink-900">Где мы находимся</h3>
+            <div className="space-y-3">
+              {locations.map((loc, idx) => (
+                <div key={idx} className="bg-white rounded-3xl p-4 shadow-sm border border-pink-100 relative overflow-hidden">
+                  <div className="absolute right-[-10px] top-[-10px] opacity-[0.03]">
+                    <MapPin className="w-24 h-24 text-pink-900" />
+                  </div>
+                  <div className="relative z-10 flex gap-3">
+                    <div className="mt-1">
+                      <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-500">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-pink-950">{loc.address}</h4>
+                      {loc.note && <p className="text-xs text-pink-600/70 mt-1">{loc.note}</p>}
+                      <a href={`tel:${loc.phone}`} className="inline-block mt-2 text-sm font-bold text-pink-500">
+                        {loc.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </main>
+
+        {/* Telegram-style Main Button */}
+        <div className="absolute bottom-0 w-full bg-gradient-to-t from-pink-50 via-pink-50 to-transparent pt-12 pb-6 px-4 z-50 pointer-events-none">
+          <button className="w-full bg-pink-500 text-white py-4 rounded-2xl text-[17px] font-bold shadow-lg shadow-pink-300/50 active:scale-[0.98] transition-transform flex items-center justify-center gap-2 pointer-events-auto">
+            Выбрать время <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
